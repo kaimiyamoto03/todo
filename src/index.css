@@ -1,0 +1,323 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  font: 14px/1.4 -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  background: #f5f5f5;
+  color: #4d4d4d;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 48px 16px 120px;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* ── App shell ─────────────────────────────────────────────── */
+
+.todoapp {
+  width: 100%;
+  max-width: 550px;
+}
+
+/* ── Header ─────────────────────────────────────────────────── */
+
+.header h1 {
+  font-size: 80px;
+  font-weight: 100;
+  text-align: center;
+  color: rgba(175, 47, 47, 0.45);
+  letter-spacing: -4px;
+  margin-bottom: 16px;
+  line-height: 1;
+  user-select: none;
+}
+
+/* ── Input row ──────────────────────────────────────────────── */
+
+.todo-input-row {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  box-shadow:
+    inset 0 -2px 1px rgba(0, 0, 0, 0.03),
+    0 2px 4px rgba(0, 0, 0, 0.2),
+    0 25px 50px rgba(0, 0, 0, 0.15);
+  border-radius: 2px 2px 0 0;
+}
+
+.toggle-all-btn {
+  width: 54px;
+  height: 54px;
+  flex-shrink: 0;
+  background: none;
+  border: none;
+  font-size: 20px;
+  color: #e6e6e6;
+  transform: rotate(90deg);
+  transition: color 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.toggle-all-btn.all-done {
+  color: #737373;
+}
+
+.toggle-all-btn:hover {
+  color: #737373;
+}
+
+.new-todo {
+  flex: 1;
+  padding: 16px 16px 16px 0;
+  font-size: 24px;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #4d4d4d;
+  caret-color: #b83f45;
+}
+
+.new-todo::placeholder {
+  color: #e6e6e6;
+  font-style: italic;
+}
+
+/* ── Main section ───────────────────────────────────────────── */
+
+.main {
+  background: #fff;
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.2),
+    0 25px 50px rgba(0, 0, 0, 0.15);
+  border-top: 1px solid #e6e6e6;
+}
+
+/* ── Todo list ──────────────────────────────────────────────── */
+
+.todo-list {
+  list-style: none;
+}
+
+.todo-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid #ededed;
+  min-height: 60px;
+  padding: 0 8px 0 16px;
+  gap: 8px;
+  transition: background 0.1s;
+}
+
+.todo-item:last-child {
+  border-bottom: none;
+}
+
+.todo-item:hover {
+  background: #fafafa;
+}
+
+/* Checkbox */
+.toggle {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border: 2px solid #ededed;
+  border-radius: 50%;
+  cursor: pointer;
+  position: relative;
+  transition: border-color 0.2s;
+}
+
+.toggle:hover {
+  border-color: #d9d9d9;
+}
+
+.toggle:checked {
+  border-color: transparent;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='18' stroke='%235dc2af' stroke-width='2' fill='none'/%3E%3Cpath d='M10 20l7 7 13-14' stroke='%235dc2af' stroke-width='2.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-size: cover;
+}
+
+/* Label */
+.todo-label {
+  flex: 1;
+  font-size: 20px;
+  line-height: 1.4;
+  word-break: break-word;
+  transition: color 0.2s;
+  cursor: pointer;
+  padding: 8px 0;
+}
+
+.todo-item.completed .todo-label {
+  color: #d9d9d9;
+  text-decoration: line-through;
+}
+
+/* Edit input (visible when double-clicking) */
+.todo-item.editing {
+  padding: 0;
+  border-bottom-color: #ededed;
+}
+
+.edit-input {
+  flex: 1;
+  width: 100%;
+  padding: 12px 16px;
+  font-size: 20px;
+  border: 1px solid #999;
+  border-radius: 2px;
+  outline: none;
+  box-shadow: inset 0 -1px 5px 0 rgba(0, 0, 0, 0.2);
+  margin: 8px;
+}
+
+/* Delete button */
+.destroy {
+  display: none;
+  width: 32px;
+  height: 32px;
+  background: none;
+  border: none;
+  font-size: 18px;
+  color: #cc9a9a;
+  border-radius: 4px;
+  transition: color 0.2s, transform 0.1s;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+}
+
+.todo-item:hover .destroy {
+  display: flex;
+}
+
+.destroy:hover {
+  color: #af5b5e;
+  transform: scale(1.1);
+}
+
+/* ── Footer ──────────────────────────────────────────────────── */
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 16px;
+  background: #fff;
+  font-size: 14px;
+  color: #777;
+  border-top: 1px solid #e6e6e6;
+  box-shadow:
+    0 1px 1px rgba(0, 0, 0, 0.2),
+    0 8px 0 -3px #f6f6f6,
+    0 9px 1px -3px rgba(0, 0, 0, 0.2),
+    0 16px 0 -6px #f6f6f6,
+    0 17px 2px -6px rgba(0, 0, 0, 0.2);
+  border-radius: 0 0 2px 2px;
+  flex-wrap: wrap;
+}
+
+.todo-count strong {
+  font-weight: 500;
+  color: #555;
+}
+
+.filters {
+  display: flex;
+  list-style: none;
+  gap: 2px;
+}
+
+.filters button {
+  padding: 4px 10px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  background: none;
+  color: inherit;
+  font-size: 13px;
+  transition: border-color 0.2s;
+}
+
+.filters button:hover {
+  border-color: rgba(175, 47, 47, 0.3);
+}
+
+.filters button.selected {
+  border-color: rgba(175, 47, 47, 0.2);
+  color: #333;
+}
+
+.clear-completed {
+  background: none;
+  border: none;
+  font-size: 13px;
+  color: #777;
+  padding: 4px 0;
+  text-decoration: none;
+  transition: color 0.2s, text-decoration 0.2s;
+}
+
+.clear-completed:hover {
+  color: #555;
+  text-decoration: underline;
+}
+
+/* ── Empty state ─────────────────────────────────────────────── */
+
+.empty-hint {
+  text-align: center;
+  margin-top: 32px;
+  color: #bbb;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+}
+
+/* ── Responsive ──────────────────────────────────────────────── */
+
+@media (max-width: 480px) {
+  body {
+    padding: 24px 8px 80px;
+  }
+
+  .header h1 {
+    font-size: 60px;
+  }
+
+  .new-todo {
+    font-size: 18px;
+  }
+
+  .todo-label {
+    font-size: 17px;
+  }
+
+  .footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .clear-completed {
+    align-self: flex-end;
+  }
+}
